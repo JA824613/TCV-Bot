@@ -15,7 +15,7 @@ const client = new Client({
     ],
 });
 
-client.once('ready', async () => {
+client.once('clientReady', async () => {
     console.log(`Logged in as ${client.user.tag}`);
 
     // Remove all global slash commands
@@ -30,19 +30,79 @@ client.once('ready', async () => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
+var cd = 0
+// var waitingForMath = false
+// var mathRecipient
 
 client.on(Events.MessageCreate, async (message) => {
-    console.log(message)
-    if (message.inGuild()) {
-        message.react("🔥")
+    try {
+
+        console.log(cd)
+        if (message.inGuild() && !message.author.bot) {
+            if (Math.random() >= 0.95 && cd >= 50) {
+                await message.react("🧊").catch()
+                cd = 0
+            } else {
+                await message.react("🔥").catch()
+                cd += 1
+            }
+
+            // console.log(waitingForMath && mathRecipient == message.author.id)
+            // if (waitingForMath && mathRecipient == message.author.id) {
+            //     console.log(message.content.includes(answer.toString().match(/\b\w+\b/g)))
+            //     if (message.content.includes(answer.toString().match(/\b\w+\b/g))) {
+            //         waitingForMath = false
+            //         await message.reply("good job")
+            //     } else {
+            //         waitingForMath = false
+            //         await message.reply("for shame...")
+            //     }
+            // } else {
+            //     if (Math.random() >= 0.1 && !waitingForMath) {
+            //         mathRecipient = message.author.id
+            //         waitingForMath = true
+            //         var num1 = Math.floor(Math.random() * 14)
+            //         var num2 = Math.floor(Math.random() * 14)
+            //         var answer = num1 * num2
+            //         await message.reply("Quick! What is " + num1 + " * " + num2 + "?")
+            //         setTimeout(() => {if (waitingForMath) {message.reply("took too long, for shame..."); waitingForMath = false}}, 10000)
+            //     }   
+            // }
+
+            // duke mention if text contains coup character
+            var msg = message.content.toLowerCase().replaceAll(" ", "")
+
+            if (msg.replaceAll("i", "l").replaceAll("3", "e").replaceAll("1", "l").includes("llke")) await message.delete()
+
+            if (msg.includes("duke") || msg.includes("duking")) await message.reply("duke mention 🗣️")
+            if (msg.includes("captain")) await message.reply("captain mention 🗣️")
+            if (msg.includes("ambassador") || msg.includes("amby")) await message.reply("ambassador mention 🗣️")
+            if (msg.includes("assassin")) await message.reply("assassin mention 🗣️")
+            if (msg.includes("contessa")) await message.reply("contessa mention 🗣️ (bro what)")
+
+            
+
+            
+        }
+
+        
+    } catch (error) {
+        if (error.code === 90001) {
+            await message.delete().catch(error => {console.log("Cannot delete")}) 
+        }
     }
 });
 
+
 // client.on(Events.MessageReactionAdd, async (message, user) => {
-//     //console.log(message)
-//     if (message.emoji.name === "🔥" && message.count != 1 && message.message.inGuild()) {
-//         message.message.reactions.removeAll()
-//         message.message.react("🔥")
-//         user.send("Only I get to fire react, buddy")
+//     try {
+//         console.log(message)
+//         if (message.emoji.name === "🔥" && message.count != 1 && message.message.inGuild()) {
+//             await message.message.reactions.removeAll()
+//             await message.message.react("🔥").catch()
+//             await user.send("Only I get to fire react, buddy").catch(err => {if (err.code === 50007) {console.log("Cannot DM this user")}})
+//         }
+//     } catch {
+
 //     }
 // })
