@@ -1,7 +1,10 @@
 import dotenv from 'dotenv'
 dotenv.config()
+const db = new QuickDB()
+import words from 'profane-words'
 
 import { Client, Events, GatewayIntentBits, Guild } from 'discord.js';
+import { QuickDB } from 'quick.db';
 
 const client = new Client({
     intents: [
@@ -34,10 +37,20 @@ var cd = 0
 // var waitingForMath = false
 // var mathRecipient
 
+//await db.deleteAll()
+
+async function getWordCount(user) {
+    return await db.get(user + ".wordCount")
+}
+
+async function setWordCount(user, value) {
+    await db.set(user, {wordCount: value})
+}
+
 client.on(Events.MessageCreate, async (message) => {
     try {
 
-        console.log(cd)
+        //console.log(cd)
         if (message.inGuild() && !message.author.bot) {
             if (Math.random() >= 0.95 && cd >= 50) {
                 await message.react("🧊").catch()
@@ -70,17 +83,36 @@ client.on(Events.MessageCreate, async (message) => {
             // }
 
             // duke mention if text contains coup character
-            var msg = message.content.toLowerCase().replaceAll(" ", "")
+            var msg = message.content.toLowerCase()
+            var splitText = msg.split(/\W+/);
 
-            if (msg.replaceAll("i", "l").replaceAll("3", "e").replaceAll("1", "l").includes("llke")) await message.delete()
+            if (msg.replaceAll(" ", "").replaceAll("i", "l").replaceAll("3", "e").replaceAll("1", "l").includes("llke")) await message.delete()
 
-            if (msg.includes("duke") || msg.includes("duking")) await message.reply("duke mention 🗣️")
-            if (msg.includes("captain")) await message.reply("captain mention 🗣️")
-            if (msg.includes("ambassador") || msg.includes("amby")) await message.reply("ambassador mention 🗣️")
-            if (msg.includes("assassin")) await message.reply("assassin mention 🗣️")
-            if (msg.includes("contessa")) await message.reply("contessa mention 🗣️ (bro what)")
+            if (msg.replaceAll(" ", "").includes("duke") || msg.includes("duking")) await message.reply("duke mention 🗣️")
+            if (msg.replaceAll(" ", "").includes("captain")) await message.reply("captain mention 🗣️")
+            if (msg.replaceAll(" ", "").includes("ambassador") || msg.includes("amby")) await message.reply("ambassador mention 🗣️")
+            if (msg.replaceAll(" ", "").includes("assassin")) await message.reply("assassin mention 🗣️")
+            if (msg.replaceAll(" ", "").includes("contessa")) await message.reply("contessa mention 🗣️ (bro what)")
 
-            
+            if (true) {
+                var count = 0
+                var wordList = []
+
+                for (const word of words) {
+                    if (splitText.filter(t => t === word).length != 0) wordList.push(splitText.filter(t => t === word))
+                }
+
+                count = wordList.length
+                
+                if (count != 0) {
+                    var totalWords = await getWordCount(message.author.id) || 0
+                    console.log(totalWords)
+                    await setWordCount(message.author.id, totalWords + count)
+                    console.log(message.author.username + " just swore " + count + " time(s)! " + wordList)
+                    message.reply("+" + count + " swear(s), you are now at " + (totalWords + count))
+                }
+
+            }
 
             
         }
