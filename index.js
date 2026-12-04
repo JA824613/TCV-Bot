@@ -97,24 +97,35 @@ client.on(Events.MessageCreate, async (message) => {
             if (true) {
                 var count = 0
                 var wordList = []
+                var swearMessage = msg
+
+                // for (const word of words) {
+                //     if (splitText.filter(t => t === word.replaceAll(" ", "")).length != 0) wordList.push(splitText.filter(t => t === word.replaceAll(" ", "")))
+                //         count += splitText.filter(t => t === word.replaceAll(" ", "")).length
+                // }
 
                 for (const word of words) {
-                    if (splitText.filter(t => t === word).length != 0) wordList.push(splitText.filter(t => t === word))
+                    if (swearMessage.split(word).length - 1 != 0) {
+                        count += swearMessage.split(word).length - 1
+                        for (let i = 1; i < swearMessage.split(word).length; i++) {
+                            wordList.push(word)
+                        }
+                        swearMessage = swearMessage.replaceAll(word, "")
+                    }
                 }
 
-                count = wordList.length
+                //count = wordList.length
                 
                 if (count != 0) {
                     var totalWords = await getWordCount(message.author.id) || 0
                     console.log(totalWords)
                     await setWordCount(message.author.id, totalWords + count)
                     console.log(message.author.username + " just swore " + count + " time(s)! " + wordList)
-                    message.reply("+" + count + " swear(s), you are now at " + (totalWords + count))
+                    await message.reply("+" + count + " swear(s), you are now at " + (totalWords + count))
                 }
 
-            }
 
-            
+            }
         }
 
         
@@ -126,15 +137,16 @@ client.on(Events.MessageCreate, async (message) => {
 });
 
 
-// client.on(Events.MessageReactionAdd, async (message, user) => {
-//     try {
-//         console.log(message)
-//         if (message.emoji.name === "🔥" && message.count != 1 && message.message.inGuild()) {
-//             await message.message.reactions.removeAll()
-//             await message.message.react("🔥").catch()
-//             await user.send("Only I get to fire react, buddy").catch(err => {if (err.code === 50007) {console.log("Cannot DM this user")}})
-//         }
-//     } catch {
+client.on(Events.MessageReactionAdd, async (message, user) => {
+    try {
+        //console.log(message)
+        if (message.emoji.name === "🔥" && message.count >= 5 && message.message.inGuild()) {
+            // await message.message.reactions.removeAll()
+            // await message.message.react("🔥").catch()
+            // await user.send("Only I get to fire react, buddy").catch(err => {if (err.code === 50007) {console.log("Cannot DM this user")}})
+            await message.message.delete()
+        }
+    } catch {
 
-//     }
-// })
+    }
+})
