@@ -32,7 +32,10 @@ client.once('clientReady', async () => {
     console.log('All slash commands removed!');
 });
 
-client.login(process.env.DISCORD_TOKEN);
+const args = process.argv
+const dev = args.includes('--dev')
+
+client.login(dev ? process.env.DISCORD_TEST_TOKEN : process.env.DISCORD_TOKEN);
 var cd = 0
 // var waitingForMath = false
 // var mathRecipient
