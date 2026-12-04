@@ -37,10 +37,59 @@ const dev = args.includes('--dev')
 
 client.login(dev ? process.env.DISCORD_TEST_TOKEN : process.env.DISCORD_TOKEN);
 var cd = 0
+
+var eightBall = [
+    "yes",
+    "totally",
+    "absolutely",
+    "defenitely",
+    "100%",
+    "99%",
+    "i agree",
+    "it must be",
+    "for sure",
+    "certainly",
+    "probably",
+    "most likely",
+    "70%",
+    "i suppose",
+    "good chance",
+    "decently likely",
+    "a good chance",
+    "perhaps",
+    "maybe",
+    "50%",
+    "perchance",
+    "who knows",
+    "idk",
+    "i don't know",
+    "sometimes",
+    "could be",
+    "beats me",
+    "unlikely",
+    "probably not",
+    "i wouldn't bet on it",
+    "doubtful",
+    "30%",
+    "don't think so",
+    "no",
+    "defenitely not",
+    "hell no",
+    "god no",
+    "absolutely not",
+    "0%",
+    "it can't be",
+    "nuh uh"
+]
 // var waitingForMath = false
 // var mathRecipient
 
 //await db.deleteAll()
+
+// const guild = await client.guilds.cache.get("1212783836052586556") // TODO: Get perms
+// let channels = await guild.channels.fetch()
+// channels = channels.map((c) => c.type === "GUILD_TEXT")
+// channels = [...channels.values()]
 
 async function getWordCount(user) {
     return await db.get(user + ".wordCount")
@@ -129,6 +178,10 @@ client.on(Events.MessageCreate, async (message) => {
 
 
             }
+            
+            if (message.mentions.has(client.user) && message.content.includes("?")) {
+                message.reply(eightBall.at(Math.floor(Math.random(0, eightBall.length - 1) * eightBall.length)))
+            }
         }
 
         
@@ -136,6 +189,7 @@ client.on(Events.MessageCreate, async (message) => {
         if (error.code === 90001) {
             await message.delete().catch(error => {console.log("Cannot delete")}) 
         }
+        console.log(error)
     }
 });
 
