@@ -47,7 +47,7 @@ async function getWordCount(user) {
 }
 
 async function setWordCount(user, value) {
-    await db.set(user, {wordCount: value})
+    if (!dev) await db.set(user, {wordCount: value})
 }
 
 client.on(Events.MessageCreate, async (message) => {
