@@ -43,22 +43,22 @@ var eightBall = [
     "totally",
     "absolutely",
     "defenitely",
-    "100%",
-    "99%",
+    "100% chance",
+    "99% chance",
     "i agree",
     "it must be",
     "for sure",
     "certainly",
     "probably",
     "most likely",
-    "70%",
+    "70% chance",
     "i suppose",
     "good chance",
     "decently likely",
     "a good chance",
     "perhaps",
     "maybe",
-    "50%",
+    "50% chance",
     "perchance",
     "who knows",
     "idk",
@@ -70,14 +70,14 @@ var eightBall = [
     "probably not",
     "i wouldn't bet on it",
     "doubtful",
-    "30%",
+    "30% chance",
     "don't think so",
     "no",
     "defenitely not",
     "hell no",
     "god no",
     "absolutely not",
-    "0%",
+    "0% chance",
     "it can't be",
     "nuh uh"
 ]
@@ -104,7 +104,10 @@ client.on(Events.MessageCreate, async (message) => {
 
         //console.log(cd)
         if (message.inGuild() && !message.author.bot) {
-            if (Math.random() >= 0.95 && cd >= 50) {
+            var reactRNG = Math.random()
+            if (reactRNG <= 1/5000) {
+                await message.react("🛫")
+            } else if (reactRNG >= 0.95 && cd >= 50) {
                 await message.react("🧊").catch()
                 cd = 0
             } else {
